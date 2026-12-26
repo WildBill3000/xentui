@@ -4,7 +4,7 @@ TUI graphical display of system memory use and domain list for Linux-based Xen s
 
 This is designed for QubesOS as a partial replacement for xentop. The advantage over xentop is that it displays a horizontal bar in the terminal, the length of which corresponds to the percentage of system memory used.
 
-One way to run this on your system (assuming QubesOS on AMD64):
+I will not upload a compiled binary since you should not run rando internet binary files on Dom0. So, how do you get it? One way to run this on your system (assuming QubesOS on AMD64):
 
 ```
 (Start a disposable qube)
