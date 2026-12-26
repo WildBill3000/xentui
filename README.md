@@ -13,7 +13,7 @@ go get github.com/charmbracelet/bubbletea github.com/charmbracelet/lipgloss<br>
 vim main.go<br>
 (Paste in the contents of main.go, save, exit. Alternately, you could just use wget to copy the raw file from github)<br>
 go run . --mock<br>
-(You should see something that looks like this program running now. Enter 'q' to exit)<br>
+(You should see something that looks like the screenshot. Enter 'q' to exit)<br>
 CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o xentui .<br>
 (Open a terminal in Dom0)<br>
 qvm-run --pass-io disp8675 'cat ~/xentui/xentui' > ~/xentui<br>
