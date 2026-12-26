@@ -6,18 +6,20 @@ This is designed for QubesOS as a partial replacement for xentop. The advantage 
 
 One way to run this on your system (assuming QubesOS on AMD64):
 
-(Start a disposable qube)<br>
-sudo apt install golang (or however you install the Go language on your distro)<br>
-mkdir xentui && cd xentui<br>
-go mod init xentui<br>
-go get github.com/charmbracelet/bubbletea github.com/charmbracelet/lipgloss<br>
-vim main.go<br>
-(Paste in the contents of main.go, save, exit. Alternately, you could just use wget to copy the raw file from github)<br>
-go run . --mock<br>
-(You should see something that looks like the screenshot. Enter 'q' to exit)<br>
-CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o xentui .<br>
-(Open a terminal in Dom0)<br>
-qvm-run --pass-io disp8675 'cat ~/xentui/xentui' > ~/xentui<br>
-chmod u+x xentui<br>
-./xentui<br>
-(Have fun!)<br>
+```
+(Start a disposable qube)
+sudo apt install golang (or however you install the Go language on your distro)
+mkdir xentui && cd xentui
+go mod init xentui
+go get github.com/charmbracelet/bubbletea github.com/charmbracelet/lipgloss
+vim main.go
+(Paste in the contents of main.go, save, exit. Alternately, you could just use wget to copy the raw file from github)
+go run . --mock
+(You should see something that looks like the screenshot. Enter 'q' to exit)
+CGO_ENABLED=0 GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o xentui .
+(Open a terminal in Dom0)
+qvm-run --pass-io disp8675 'cat ~/xentui/xentui' > ~/xentui
+chmod u+x xentui
+./xentui
+```
+Have Fun!
